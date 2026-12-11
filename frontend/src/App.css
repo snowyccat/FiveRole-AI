@@ -1,0 +1,650 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, "Noto Sans TC", Arial, sans-serif;
+  background: #0c1020;
+  color: #f4f5fb;
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, #202b50 0%, transparent 48%),
+    #0c1020;
+}
+
+.navbar {
+  height: 76px;
+  padding: 0 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #283047;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: #7187ff;
+  color: white;
+}
+
+.system-status {
+  color: #b5bfd4;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e4a34b;
+}
+
+.status-dot.online {
+  background: #48d6a0;
+  box-shadow: 0 0 12px #48d6a0;
+}
+
+.status-dot.offline {
+  background: #ed6868;
+}
+
+.main {
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 28px;
+}
+
+.hero {
+  padding: 100px 0 105px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #8da0ff;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 7vw, 82px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+  margin: 25px 0;
+}
+
+.hero h1 span {
+  color: #91a2ff;
+}
+
+.description {
+  color: #aeb8cd;
+  font-size: 16px;
+  line-height: 2;
+}
+
+.start-button {
+  margin-top: 25px;
+  padding: 15px 28px;
+  border: 0;
+  border-radius: 10px;
+  background: #7488ff;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.start-button:hover {
+  background: #91a2ff;
+  transform: translateY(-2px);
+}
+
+.start-button span {
+  margin-left: 18px;
+}
+
+.roles-section {
+  padding: 35px 0 80px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+.section-heading h2,
+.workflow h2 {
+  font-size: 28px;
+  margin: 10px 0 0;
+}
+
+.section-heading > p {
+  color: #8995ac;
+  font-size: 13px;
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.role-card {
+  min-height: 190px;
+  padding: 22px 18px;
+  border: 1px solid #303b57;
+  border-radius: 15px;
+  background: rgba(28, 37, 62, 0.7);
+  transition: 0.2s;
+}
+
+.role-card:hover {
+  border-color: #8495ff;
+  transform: translateY(-4px);
+}
+
+.role-number {
+  color: #899bff;
+  font-size: 12px;
+}
+
+.role-card h3 {
+  margin: 25px 0 4px;
+  font-size: 19px;
+}
+
+.role-chinese {
+  color: #9aa9cf;
+  font-size: 13px;
+}
+
+.role-card p {
+  color: #aab4c9;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.workflow {
+  padding: 45px 0 85px;
+  border-top: 1px solid #283047;
+}
+
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.workflow-item {
+  padding: 22px;
+  border-radius: 12px;
+  background: #171e32;
+  border: 1px solid #303b57;
+}
+
+.workflow-item span {
+  color: #879aff;
+  font-size: 13px;
+}
+
+.workflow-item p {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #77839a;
+  border-top: 1px solid #283047;
+  font-size: 11px;
+}
+
+@media (max-width: 850px) {
+  .role-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .workflow-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .navbar {
+    padding: 0 18px;
+  }
+
+  .main {
+    padding: 0 18px;
+  }
+
+  .hero {
+    padding: 75px 0;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .role-grid,
+  .workflow-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== 角色選擇頁面 ===== */
+
+.brand {
+  cursor: pointer;
+}
+
+.back-button {
+  margin-top: 35px;
+  padding: 10px 16px;
+  border: 1px solid #3a4664;
+  border-radius: 8px;
+  background: transparent;
+  color: #c5cee2;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.back-button:hover {
+  border-color: #8495ff;
+  color: white;
+}
+
+.selection-heading {
+  padding: 55px 0 35px;
+  text-align: center;
+}
+
+.selection-heading h1 {
+  margin: 18px 0;
+  font-size: clamp(32px, 5vw, 48px);
+}
+
+.selection-heading p {
+  color: #aeb8cd;
+  line-height: 1.9;
+}
+
+.selectable-card {
+  width: 100%;
+  text-align: left;
+  color: #f4f5fb;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.selectable-card.selected {
+  border: 2px solid #8495ff;
+  background: rgba(72, 91, 160, 0.35);
+  box-shadow: 0 0 20px rgba(116, 136, 255, 0.15);
+}
+
+.select-label {
+  display: inline-block;
+  margin-top: 10px;
+  color: #91a2ff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.selection-result {
+  max-width: 760px;
+  margin: 45px auto 80px;
+  padding: 30px;
+  border: 1px solid #3a4664;
+  border-radius: 16px;
+  background: rgba(28, 37, 62, 0.75);
+}
+
+.selection-result h2 {
+  margin: 12px 0;
+  font-size: 28px;
+}
+
+.selection-result h2 span {
+  color: #9aa9cf;
+  font-size: 18px;
+}
+
+.selected-description {
+  color: #aeb8cd;
+  font-size: 14px;
+}
+
+.agent-panel {
+  margin-top: 28px;
+  padding: 22px;
+  border-radius: 12px;
+  background: #141c30;
+}
+
+.agent-panel h3 {
+  margin-top: 0;
+}
+
+.agent-panel > p {
+  color: #9daac2;
+  font-size: 13px;
+}
+
+.agent-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.agent-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #303b57;
+  border-radius: 10px;
+}
+
+.agent-item > span:first-child {
+  color: #91a2ff;
+  font-size: 12px;
+}
+
+.agent-item strong,
+.agent-item small {
+  display: block;
+}
+
+.agent-item small {
+  margin-top: 4px;
+  color: #9aa9cf;
+}
+
+.agent-tag {
+  margin-left: auto;
+  color: #91a2ff;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.evaluator-note {
+  margin-top: 18px;
+  padding: 18px;
+  border-left: 3px solid #8495ff;
+  background: rgba(116, 136, 255, 0.08);
+}
+
+.evaluator-note strong {
+  color: #aab8ff;
+}
+
+.evaluator-note p {
+  margin-bottom: 0;
+  color: #aeb8cd;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.continue-button {
+  display: block;
+  margin: 28px auto 0;
+}
+
+@media (max-width: 600px) {
+  .selection-result {
+    padding: 20px;
+  }
+
+  .agent-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== 訓練難度設定 ===== */
+
+.difficulty-page {
+  padding-bottom: 70px;
+}
+
+.difficulty-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 25px 0 40px;
+}
+
+.difficulty-card {
+  min-width: 0;
+  padding: 28px 24px;
+  border: 1px solid #303b57;
+  border-radius: 15px;
+  background: rgba(28, 37, 62, 0.75);
+  color: #f4f5fb;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.difficulty-card:hover {
+  border-color: #8495ff;
+  transform: translateY(-4px);
+}
+
+.difficulty-card.selected {
+  border: 2px solid #8495ff;
+  background: rgba(72, 91, 160, 0.35);
+  box-shadow: 0 0 20px rgba(116, 136, 255, 0.15);
+}
+
+.difficulty-card h2 {
+  margin: 24px 0 5px;
+  font-size: 27px;
+}
+
+.difficulty-english {
+  color: #91a2ff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.difficulty-card > p {
+  min-height: 65px;
+  margin-top: 20px;
+  color: #aeb8cd;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.difficulty-card ul {
+  min-height: 105px;
+  padding-left: 19px;
+  color: #c1cbe0;
+  font-size: 12px;
+  line-height: 2.2;
+}
+
+.difficulty-card li {
+  padding-left: 2px;
+}
+
+.difficulty-summary {
+  margin-top: 35px;
+}
+
+.config-list {
+  margin-top: 25px;
+}
+
+.config-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 5px;
+  border-bottom: 1px solid #303b57;
+}
+
+.config-list span {
+  color: #9daac2;
+  font-size: 13px;
+}
+
+.config-list strong {
+  color: #e5eaff;
+  font-size: 13px;
+  text-align: right;
+}
+
+@media (max-width: 850px) {
+  .difficulty-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .difficulty-card > p,
+  .difficulty-card ul {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 500px) {
+  .config-list > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .config-list strong {
+    text-align: left;
+  }
+}
+
+/* ===== 全站深色背景文字顏色統一 ===== */
+
+/* 所有標題統一使用淺色 */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #f4f5fb;
+}
+
+/* 訓練設定確認區域 */
+.selection-result h2 {
+  color: #f4f5fb;
+}
+
+.selection-result h2 span {
+  color: #aab8df;
+}
+
+/* 難度卡片標題 */
+.difficulty-card h2 {
+  color: #f4f5fb;
+}
+
+/* 設定摘要文字 */
+.config-list span {
+  color: #aebbd6;
+}
+
+.config-list strong {
+  color: #f4f5fb;
+}
+
+/* 各區域一般文字 */
+.selection-heading p,
+.selected-description,
+.difficulty-card p,
+.difficulty-card li,
+.agent-panel p,
+.evaluator-note p {
+  color: #bdc8df;
+}
+
+/* 卡片內的角色名稱 */
+.role-card h3 {
+  color: #f4f5fb;
+}
+
+/* 訓練設定標題及主要資訊 */
+.selection-result,
+.agent-panel {
+  color: #f4f5fb;
+}
+
+/* ===== API 傳送結果 ===== */
+
+.start-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.api-success {
+  margin-top: 25px;
+  padding: 22px;
+  border: 1px solid #39866b;
+  border-radius: 12px;
+  background: rgba(57, 134, 107, 0.12);
+  color: #f4f5fb;
+}
+
+.api-success h3 {
+  color: #8be0b8;
+  margin: 12px 0;
+}
+
+.api-success p {
+  color: #c5d5d1;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.api-error {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid #b85c65;
+  border-radius: 12px;
+  background: rgba(184, 92, 101, 0.12);
+  color: #ffb5bb;
+}
+
+.api-error p {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
