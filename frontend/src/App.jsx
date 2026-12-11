@@ -1,6 +1,10 @@
 
 import { useEffect, useState } from "react";
 import "./App.css";
+// 從環境變數取得後端 API 網址
+// 若未設定，則使用本機開發網址
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
 
 const roles = [
   {
@@ -89,7 +93,7 @@ function App() {
   const [apiError, setApiError] = useState("");
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/health")
+    fetch(`${API_BASE_URL}/api/health`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Backend connection failed");
@@ -136,7 +140,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/training/config",
+        `${API_BASE_URL}/api/training/config`,
         {
           method: "POST",
           headers: {

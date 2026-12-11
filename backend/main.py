@@ -1,4 +1,5 @@
 
+import os
 from typing import Literal
 
 from fastapi import FastAPI
@@ -13,13 +14,24 @@ app = FastAPI(
 )
 
 
+# 從環境變數讀取允許連線的前端網址
+# 本機開發時，預設允許 Vite 開發伺服器
+frontend_origins = os.getenv(
+    "FRONTEND_ORIGINS",
+    "http://localhost:5173,http://127.0.0.1:5173"
+)
+
+allowed_origins = [
+    origin.strip()
+    for origin in frontend_origins.split(",")
+    if origin.strip()
+]
+
+
 # 允許 React 前端連接後端
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173"
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
