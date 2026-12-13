@@ -965,3 +965,908 @@ h6 {
     padding-top: 35px;
   }
 }
+
+/* =========================================
+   FiveRole AI — 討論介面修正版
+   對應目前 App.jsx 的 className
+========================================= */
+
+/* 討論頁整體 */
+.discussion-page {
+  max-width: 1440px;
+  padding-bottom: 70px;
+}
+
+.discussion-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.discussion-topbar .back-button {
+  margin-top: 0;
+}
+
+.discussion-step {
+  color: #899bff;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.discussion-heading {
+  padding: 45px 0 30px;
+}
+
+.discussion-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+  color: #8be0b8;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.discussion-status > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #48d6a0;
+  box-shadow: 0 0 10px #48d6a0;
+}
+
+.discussion-status.completed {
+  color: #91a2ff;
+}
+
+.discussion-status.completed > span {
+  background: #8495ff;
+  box-shadow: none;
+}
+
+/* 主題與設定資訊 */
+.discussion-info {
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: center;
+  padding: 28px 32px;
+}
+
+.topic-content {
+  min-width: 0;
+}
+
+.topic-content h2 {
+  overflow-wrap: anywhere;
+}
+
+.discussion-meta {
+  justify-content: center;
+}
+
+.discussion-meta > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* 進度 */
+.progress-label {
+  font-size: 13px;
+}
+
+.progress-rounds {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 13px;
+}
+
+.progress-rounds span {
+  padding: 6px 15px;
+  border-radius: 20px;
+  background: #192139;
+  border: 1px solid #303b57;
+  color: #8490a9;
+  font-size: 12px;
+}
+
+.progress-rounds span.round-active {
+  background: rgba(116, 136, 255, 0.16);
+  border-color: #7488ff;
+  color: #aab8ff;
+}
+
+/* 五位參與者：明確分成五個區塊 */
+.participants-section {
+  margin: 30px 0;
+}
+
+.panel-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+.panel-section-heading h2 {
+  margin: 7px 0 0;
+  font-size: 22px;
+}
+
+.participant-count {
+  color: #9aa9cf;
+  font-size: 13px;
+}
+
+.participant-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.participant-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 15px 12px;
+  border: 1px solid #303b57;
+  border-radius: 12px;
+  background: rgba(28, 37, 62, 0.75);
+}
+
+.participant-avatar {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(132, 149, 255, 0.15);
+  color: #aab8ff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.participant-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.participant-info strong {
+  color: #f4f5fb;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.participant-info small {
+  color: #9aa9cf;
+  font-size: 11px;
+}
+
+.participant-student {
+  border-color: #7187ff;
+  background: rgba(72, 91, 160, 0.2);
+}
+
+.participant-student .participant-avatar {
+  background: rgba(139, 224, 184, 0.15);
+  color: #8be0b8;
+}
+
+.you-indicator {
+  margin-left: auto;
+  color: #8be0b8;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* 五角色識別色 */
+.role-starter {
+  --role-color: #8da5ff;
+}
+
+.role-moderator {
+  --role-color: #65c6df;
+}
+
+.role-supporter {
+  --role-color: #8be0b8;
+}
+
+.role-arguer {
+  --role-color: #e9b878;
+}
+
+.role-summarizer {
+  --role-color: #c5a2ff;
+}
+
+/* 討論紀錄與發言工作區 */
+.discussion-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  align-items: start;
+  gap: 20px;
+}
+
+.conversation-panel,
+.speaker-panel {
+  min-width: 0;
+  padding: 22px;
+}
+
+.conversation-panel {
+  overflow: hidden;
+}
+
+.conversation-title {
+  gap: 15px;
+}
+
+.conversation-title > div {
+  min-width: 0;
+}
+
+.conversation-title h2 {
+  margin: 8px 0;
+  font-size: 21px;
+}
+
+.conversation-title p {
+  margin: 0;
+  color: #aebbd6;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.message-count {
+  flex-shrink: 0;
+  color: #aab8ff !important;
+}
+
+/* 每輪分隔 */
+.conversation-scroll {
+  max-height: 780px;
+  overflow-y: auto;
+  padding: 0 5px 5px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #465477 #141c30;
+}
+
+.conversation-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.conversation-scroll::-webkit-scrollbar-track {
+  background: #141c30;
+  border-radius: 10px;
+}
+
+.conversation-scroll::-webkit-scrollbar-thumb {
+  background: #465477;
+  border-radius: 10px;
+}
+
+.message-list {
+  gap: 13px;
+  padding-top: 15px;
+}
+
+.round-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 12px;
+}
+
+.round-divider span {
+  flex: 1;
+  height: 1px;
+  background: #35415e;
+}
+
+.round-divider strong {
+  flex-shrink: 0;
+  color: #aab8ff;
+  font-size: 14px;
+}
+
+/* 每位參與者獨立發言卡片 */
+.message-card {
+  position: relative;
+  display: flex;
+  gap: 13px;
+  padding: 19px;
+  border: 1px solid #35415e;
+  border-radius: 12px;
+  background: #1c2740;
+  text-align: left;
+}
+
+.message-accent {
+  flex: 0 0 4px;
+  width: 4px;
+  align-self: stretch;
+  border-radius: 5px;
+  background: var(--role-color, #8495ff);
+}
+
+.message-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.message-identity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.message-avatar {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(132, 149, 255, 0.15);
+  color: var(--role-color, #aab8ff) !important;
+  font-size: 14px !important;
+  font-weight: 700;
+}
+
+.message-person {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.message-person strong {
+  color: var(--role-color, #aab8ff);
+  font-size: 14px;
+}
+
+.message-person span {
+  color: #9aa9cf;
+  font-size: 11px;
+}
+
+.message-labels {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.speaker-type,
+.message-round {
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 10px !important;
+  white-space: nowrap;
+}
+
+.speaker-type.ai {
+  color: #aab8ff;
+  background: rgba(132, 149, 255, 0.12);
+}
+
+.speaker-type.human {
+  color: #8be0b8;
+  background: rgba(139, 224, 184, 0.12);
+}
+
+.message-round {
+  color: #aebbd6 !important;
+  background: #141c30;
+}
+
+/* 注意：JSX 是 div.message-body，不是 p */
+.message-body {
+  color: #e0e6f4;
+  font-size: 14px;
+  line-height: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.message-card.student-message {
+  border-color: #6579d9;
+  background: rgba(72, 91, 160, 0.2);
+}
+
+.student-message .message-avatar {
+  background: rgba(139, 224, 184, 0.15);
+  color: #8be0b8 !important;
+}
+
+.student-message .message-person strong {
+  color: #8be0b8;
+}
+
+/* AI 生成提示 */
+.generating-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+  color: #aab8ff;
+  font-size: 12px;
+}
+
+.loading-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.loading-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8495ff;
+  animation: loadingPulse 1s infinite ease-in-out;
+}
+
+.loading-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.loading-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes loadingPulse {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+/* 右側發言工作區 */
+.speaker-panel {
+  position: sticky;
+  top: 20px;
+}
+
+.speaker-panel-heading {
+  text-align: center;
+}
+
+.speaker-panel-heading h2 {
+  margin: 13px 0 6px;
+  font-size: 24px;
+}
+
+.speaker-panel-heading p {
+  margin: 0;
+  color: #aebbd6;
+  font-size: 12px;
+}
+
+.your-turn {
+  margin-top: 25px;
+}
+
+.your-turn-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  color: #8be0b8;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #48d6a0;
+  box-shadow: 0 0 10px #48d6a0;
+}
+
+.current-role {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #465477;
+  border-radius: 10px;
+  background: #141c30;
+}
+
+.current-role-avatar {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(139, 224, 184, 0.15);
+  color: #8be0b8;
+  font-weight: 700;
+}
+
+.current-role > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.current-role strong {
+  color: #f4f5fb;
+  font-size: 14px;
+}
+
+.current-role > div > span {
+  color: #9aa9cf;
+  font-size: 11px;
+}
+
+.turn-instruction {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+  padding: 13px;
+  border-radius: 8px;
+  background: #141c30;
+}
+
+.turn-instruction span {
+  color: #9aa9cf;
+  font-size: 12px;
+}
+
+.turn-instruction strong {
+  color: #aab8ff;
+  font-size: 12px;
+}
+
+.input-label {
+  display: block;
+  margin-bottom: 9px;
+  color: #dce4f6;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.your-turn textarea {
+  min-height: 210px;
+  margin-top: 0;
+  font-size: 13px;
+}
+
+.input-footer {
+  margin-top: 9px;
+}
+
+.submit-button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+}
+
+.waiting-state {
+  text-align: center;
+}
+
+.waiting-state h3,
+.finished-state h3 {
+  margin: 14px 0 7px;
+  color: #e5eaff;
+  font-size: 17px;
+}
+
+.waiting-state p,
+.finished-state p {
+  color: #aebbd6;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.state-spinner {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto;
+  border: 3px solid #303b57;
+  border-top-color: #8495ff;
+  border-radius: 50%;
+  animation: spinnerRotate 0.8s linear infinite;
+}
+
+@keyframes spinnerRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.state-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: rgba(139, 224, 184, 0.15);
+  color: #8be0b8;
+  font-size: 22px;
+}
+
+.full-button {
+  width: 100%;
+}
+
+.role-reminder {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #303b57;
+  text-align: center;
+}
+
+.role-reminder strong {
+  display: block;
+  margin-top: 8px;
+  color: #e5eaff;
+  font-size: 14px;
+}
+
+.role-reminder p {
+  color: #aebbd6;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* 錯誤訊息 */
+.discussion-layout .api-error {
+  overflow-wrap: anywhere;
+}
+
+.retry-button {
+  margin-top: 8px;
+}
+
+/* 平板 */
+@media (max-width: 1100px) {
+  .participant-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .discussion-layout {
+    grid-template-columns: minmax(0, 1fr) 310px;
+  }
+}
+
+/* 手機與窄螢幕 */
+@media (max-width: 850px) {
+  .discussion-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .conversation-scroll {
+    max-height: 650px;
+  }
+
+  .speaker-panel {
+    position: static;
+  }
+
+  .participant-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .discussion-info {
+    grid-template-columns: 1fr;
+  }
+
+  .discussion-meta {
+    padding: 18px 0 0;
+    border-top: 1px solid #3a4664;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .discussion-topbar {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .discussion-step {
+    padding-top: 12px;
+    font-size: 10px;
+  }
+
+  .participant-strip {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .participant-chip {
+    padding: 11px 8px;
+  }
+
+  .participant-avatar {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .conversation-panel,
+  .speaker-panel {
+    padding: 15px;
+  }
+
+  .message-card {
+    padding: 13px;
+    gap: 9px;
+  }
+
+  .message-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .message-labels {
+    padding-left: 0;
+  }
+
+  .message-body {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .conversation-title {
+    align-items: flex-start;
+  }
+
+  .progress-rounds {
+    gap: 7px;
+  }
+
+  .progress-rounds span {
+    padding: 5px 10px;
+  }
+}
+
+/* ===== AI Agent 閱讀倒數 ===== */
+
+.generating-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid #465477;
+  border-radius: 12px;
+  background: rgba(116, 136, 255, 0.08);
+  color: #bdc8df;
+  font-size: 13px;
+}
+
+.reading-timer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.reading-timer-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: rgba(132, 149, 255, 0.15);
+  color: #aab8ff;
+  font-size: 25px;
+}
+
+.reading-timer strong {
+  color: #dce2ff;
+}
+
+.reading-timer p {
+  margin: 5px 0 0;
+  color: #aeb8cd;
+  font-size: 12px;
+}
+
+.countdown-number {
+  color: #91a2ff !important;
+  font-size: 17px;
+}
+
+/* ===== 語音輸入 ===== */
+
+.voice-input-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.voice-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 17px;
+  border: 1px solid #6679d5;
+  border-radius: 9px;
+  background: rgba(116, 136, 255, 0.12);
+  color: #bdc8ff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.voice-button:hover {
+  background: rgba(116, 136, 255, 0.25);
+  border-color: #91a2ff;
+}
+
+.voice-button.listening {
+  border-color: #e16d79;
+  background: rgba(225, 109, 121, 0.15);
+  color: #ffabb4;
+}
+
+.voice-hint {
+  color: #8995ac;
+  font-size: 11px;
+}
+
+.speech-error {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid #b85c65;
+  border-radius: 8px;
+  background: rgba(184, 92, 101, 0.12);
+  color: #ffb5bb;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.next-speaker-button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #263b63;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.next-speaker-button:hover {
+  background: #354f7d;
+  transform: translateY(-1px);
+}
+
+.next-speaker-button:active {
+  transform: translateY(0);
+}
